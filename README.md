@@ -29,8 +29,7 @@ TP-Final-Aprendizaje-Maq/
 │   └── test.csv                                     # Conjunto de prueba limpio (3,453 filas)
 └── notebooks/
     ├── 01_analisis_datos_preprocesamiento.ipynb     # Trabajo previo de Análisis de Datos (EDA y preprocesamiento; sin modificar)
-    ├── 02_borrador_exploracion_target.ipynb         # Borrador inicial de definición del problema y exploración de targets
-    └── 03_tp_final_aprendizaje_maquina.ipynb        # Notebook entregable principal (modelado, validación, evaluación y conclusiones)
+    └── 02_tp_final_aprendizaje_maquina.ipynb        # Notebook entregable principal (modelado, validación, evaluación y conclusiones)
 ```
 
 > **Nota sobre `data/raw/`:** El archivo crudo de Kaggle (~646 MB descomprimido) se descarga automáticamente en `data/raw/` al ejecutar el notebook principal con `DESCARGAR_RAW = True` y está excluido de git mediante `.gitignore`. Si se ejecuta sin conexión (`DESCARGAR_RAW = False`), el notebook carga directamente `data/train.csv` y `data/test.csv`.
@@ -70,11 +69,11 @@ pip install -r requirements.txt
 
 ### 2. Ejecutar el notebook principal
 ```bash
-jupyter notebook notebooks/03_tp_final_aprendizaje_maquina.ipynb
+jupyter notebook notebooks/02_tp_final_aprendizaje_maquina.ipynb
 ```
 O bien ejecutarlo completo por línea de comandos:
 ```bash
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/03_tp_final_aprendizaje_maquina.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/02_tp_final_aprendizaje_maquina.ipynb
 ```
 
 - Con `DESCARGAR_RAW = True` (valor por defecto), descarga la versión fijada (`1119`) desde Kaggle, regenera `data/train.csv` y `data/test.csv`, y ejecuta todo el entrenamiento y evaluación.
