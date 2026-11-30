@@ -2,7 +2,7 @@
 
 ## Predicción de Recaudación de Películas en Taquilla (*TMDB Movies Dataset*)
 
-**Integrantes:** Tomás Moretti, Leticia Lorena Rodríguez, Juan Ignacio Trentalance
+**Integrantes:** Daniel Alejandro Acero Varela, Nicolás Bolé, Tomás Moretti, Leticia Lorena Rodríguez, Juan Ignacio Trentalance
 
 ---
 
