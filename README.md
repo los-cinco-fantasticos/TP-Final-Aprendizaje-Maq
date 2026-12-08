@@ -10,6 +10,8 @@
 
 En la industria cinematográfica, las decisiones de inversión, producción y distribución se toman **antes del estreno** bajo una incertidumbre financiera muy elevada. Este trabajo investiga hasta qué punto es posible **predecir la recaudación en taquilla (`revenue`, en USD)** utilizando exclusivamente información disponible ***ex-ante*** —sin métricas post-estreno como votos o popularidad que introducen fuga de información temporal— y evalúa qué familia de algoritmos de aprendizaje supervisado logra el mejor desempeño frente a baselines estadísticos y de dominio.
 
+Presentamos dos notebooks que se ejecutan en orden secuencial: la primera ejecuta el EDA, limpieza y preparación y está basado en el trabajo final de la materia Análisis de Datos 28Co2026 de Leticia Lorena Rodríguez y Juan Ignacio Trentalance; la segunda importa los datos de entrenamiento y prueba de la primera, y ejecuta el entrenamiento y validación de los modelos considerados.
+
 ### Fuente de los datos
 - **Dataset:** asaniczka (2023–2026). *Full TMDB Movies Dataset 2024 (1M+ Movies)*. Kaggle.  
   URL: https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies
@@ -34,7 +36,7 @@ TP-Final-Aprendizaje-Maq/
 
 ### Flujo de datos
 1. **`notebooks/01_analisis_datos_preprocesamiento.ipynb`** realiza el EDA, deduplicación, tratamiento de nulos/outliers (`runtime_clipped`), split 80/20, ingeniería de atributos y, en su sección final, descarta `vote_count_log` (fuga temporal), aplica el filtro de películas `Released` con recaudación en `[10,000; 3,000,000,000]` USD, agrega `budget_informado` y las entidades principales limpias (`estudio_principal`, `pais_principal`, `idioma_principal`), y exporta **`data/train.csv`** y **`data/test.csv`**.
-2. **`notebooks/02_tp_final_aprendizaje_maquina.ipynb`** carga **exclusivamente** `data/train.csv` y `data/test.csv` generados por la notebook 01 (sin descargar datos de Kaggle), aplica `FrequencyEncoder`, `TargetEncoder` y `StandardScaler` dentro de un `Pipeline` sin fuga en validación cruzada (`KFold(5)`), optimiza hiperparámetros y realiza una única evaluación final sobre test.
+2. **`notebooks/02_tp_final_aprendizaje_maquina.ipynb`** carga **exclusivamente** `data/train.csv` y `data/test.csv` generados por la notebook 01 (sin descargar datos de Kaggle), aplica `FrequencyEncoder`, `TargetEncoder` y `StandardScaler` dentro de un `Pipeline` sin fuga en validación cruzada (`KFold(5)`), optimiza hiperparámetros y realiza la evaluación final sobre los datos de prueba.
 
 ---
 
@@ -72,4 +74,4 @@ O por línea de comandos:
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/02_tp_final_aprendizaje_maquina.ipynb
 ```
 
-> Si deseás regenerar `data/train.csv` y `data/test.csv` desde cero, ejecutá previamente `notebooks/01_analisis_datos_preprocesamiento.ipynb` (colocando el CSV crudo de Kaggle en `notebooks/data_1M/` o activando `download = True` con credenciales de Kaggle).
+> Nota: se puede generar `data/train.csv` y `data/test.csv` desde cero ejecutando `notebooks/01_analisis_datos_preprocesamiento.ipynb`. El dataset  de Kaggle debe colocarse en la carpeta `notebooks/data_1M/`.
